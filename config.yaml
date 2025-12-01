@@ -1,0 +1,38 @@
+# Archivo de configuración general para el proyecto de parking robotizado
+
+ocr:
+  # Idiomas que usará PaddleOCR para reconocimiento:
+  # 'es' para español y 'en' para inglés.
+  languages: ['es', 'en']
+  # Caracteres permitidos en las matrículas: letras mayúsculas y dígitos.
+  allowlist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+  # Parámetros de preprocesamiento de blobs (áreas mínimas/máximas)
+  # para filtrar regiones que no correspondan a posibles matrículas.
+  min_blob_area: 1000       # Área mínima (en píxeles) de un contorno válido
+  max_blob_area: 20000      # Área máxima (en píxeles) de un contorno válido
+  # Epsilon para la aproximación de polígonos con approxPolyDP en OpenCV,
+  # controla la suavidad/precisión del contorno aproximado.
+  poly_epsilon: 0.01
+
+regex:
+  # Expresión regular general para validar matrículas españolas
+  # (formato 4 dígitos seguidos de 3 letras mayúsculas).
+  plate_general: '^\d{4}[A-Z]{3}$'
+
+parking:
+  # Número de estanterías o niveles en el parking robotizado.
+  shelves: 2
+  # Filas por cada estantería.
+  rows_per_shelf: 3
+  # Columnas por cada fila en una estantería.
+  cols_per_row: 3
+
+logging:
+    # Nivel de detalle de los mensajes de log. DEBUG imprime toda la información. INFO imprime lo más relevante, info más relevante
+  level: 'INFO'
+  
+# URL para descargar el modelo YOLOv8 optimizado para detección de matrículas.
+# Esto permite usar un modelo pequeño (nano) entrenado para placas.
+yolo_model_url: "https://github.com/ultralytics/yolov8/releases/download/v0.0.0/license-plate-nano.pt?raw=true"
+# Nombre local del archivo de pesos de YOLO que se utilizará cuando se haya descargado.
+yolo_weights: "plate_detector.pt"
